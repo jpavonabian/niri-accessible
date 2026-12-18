@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: niri-accessible\n"
 "Report-Msgid-Bugs-To: https://github.com/jpavonabian/niri-accessible/issues\n"
-"POT-Creation-Date: 2026-12-18 12:46+0100\n"
+"POT-Creation-Date: 2026-12-18 13:16+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -165,4 +165,19 @@ msgstr ""
 
 #: src/restart-speech.sh:50
 msgid "Done."
+msgstr ""
+
+#: src/volume-control.sh:7
+msgid "Usage: volume-control up|down|mute"
+msgstr ""
+
+#. TRANSLATORS: $volume is a percentage
+#: src/volume-control.sh:24
+#, sh-format
+msgid "Muted, volume $volume %"
+msgstr ""
+
+#: src/volume-control.sh:26
+#, sh-format
+msgid "Volume $volume %"
 msgstr ""

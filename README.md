@@ -31,6 +31,8 @@ with each piece chosen and tested for screen reader use.
 - **A power menu** (Super+Alt+A): power off, reboot, suspend, log out.
 - **Spoken battery**: Super+Alt+B tells the charge; you are told when the
   charger is plugged in or out and when the charge drops below 20, 10 and 5 %.
+- **Spoken volume**: the volume keys, or Super+Alt+Up / Down / M on
+  keyboards without them, change the volume and say the result.
 - **A startup sound**, so you know Niri is ready before Orca speaks.
 - **A reviewable shortcut list** (Super+Shift+/): a text box you move through
   with the arrow keys. Niri's own overlay is read as a single block.
@@ -259,6 +261,8 @@ can review with the arrow keys.
 | Super+Alt+B | Say the battery status (battery-status) |
 | Super+Alt+A | Power menu: power off, reboot, suspend, log out (power-menu) |
 | Super+Alt+L | Lock the screen (physlock; the password is asked on a text console) |
+| Super+Alt+Up / Down | Volume up or down, and say it (volume-control) |
+| Super+Alt+M | Mute or unmute, and say it |
 
 ### Session
 
@@ -290,7 +294,7 @@ below the other.
 
 | Shortcut | What it does |
 |---|---|
-| Volume and mute keys | PipeWire volume (console speech is not affected) |
+| Volume and mute keys | Desktop volume, and say it (console speech is not affected) |
 | Media keys | Play, pause, previous, next |
 | Brightness keys | Screen brightness |
 | Print / Ctrl+Print / Alt+Print | Screenshot (choose, whole screen, window) |

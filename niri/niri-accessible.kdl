@@ -407,9 +407,14 @@ binds {
     // The allow-when-locked=true property makes them work even when the session is locked.
     // Using spawn-sh allows to pass multiple arguments together with the command.
     // "-l 1.0" limits the volume to 100%.
-    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+ -l 1.0"; }
-    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-"; }
-    XF86AudioMute        allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
+    // volume-control changes the volume and says the result.
+    XF86AudioRaiseVolume allow-when-locked=true { spawn "volume-control" "up"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn "volume-control" "down"; }
+    XF86AudioMute        allow-when-locked=true { spawn "volume-control" "mute"; }
+    // The same, for keyboards without volume keys.
+    Super+Alt+Up   allow-when-locked=true hotkey-overlay-title="Volume Up" { spawn "volume-control" "up"; }
+    Super+Alt+Down allow-when-locked=true hotkey-overlay-title="Volume Down" { spawn "volume-control" "down"; }
+    Super+Alt+M    allow-when-locked=true hotkey-overlay-title="Mute" { spawn "volume-control" "mute"; }
     XF86AudioMicMute     allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
 
     // Example media keys mapping using playerctl.

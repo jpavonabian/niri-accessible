@@ -1,5 +1,6 @@
 # The small commands behind the shortcuts: restart-speech, power-menu,
-# battery-status, battery-monitor, startup-sound and keyboard-shortcuts.
+# battery-status, battery-monitor, startup-sound, keyboard-shortcuts and
+# volume-control.
 #
 # Each one is src/common.sh followed by src/<name>.sh, with the programs it
 # needs on its PATH. Messages are translated with gettext (po/*.po). The
@@ -17,6 +18,7 @@
 , yad
 , speechd
 , pipewire
+, wireplumber
 , niri
 , orca
 , sound-theme-freedesktop
@@ -27,11 +29,11 @@
 let
   runtimePath = lib.makeBinPath [
     gettext coreutils gnused gawk procps util-linux systemd yad speechd
-    pipewire niri orca
+    pipewire wireplumber niri orca
   ];
   scripts = [
     "restart-speech" "power-menu" "battery-status" "battery-monitor"
-    "startup-sound" "keyboard-shortcuts"
+    "startup-sound" "keyboard-shortcuts" "volume-control"
   ];
 in
 stdenvNoCC.mkDerivation {
