@@ -178,15 +178,60 @@ The modules can also be used one at a time:
 ## Customising Niri
 
 The module installs the configuration in `/etc/niri/`, which Niri uses when
-you have no `~/.config/niri/config.kdl`. To change something, create that
-file starting with:
+you have no `~/.config/niri/config.kdl` of your own. To change something,
+create that file. Its first line brings in the whole accessible
+configuration, keyboard layout included:
 
 ```kdl
-include "/etc/niri/niri-accessible.kdl"
+include "/etc/niri/config.kdl"
 ```
 
-and add only what you want to change after it: later settings and shortcuts
-override the included ones. Includes need Niri 25.11 or later.
+After that line, write only what you want to change: settings and shortcuts
+that come later replace the included ones. A complete example:
+
+```kdl
+include "/etc/niri/config.kdl"
+
+binds {
+    // A new shortcut: Super+B opens Firefox
+    Mod+B { spawn "firefox"; }
+
+    // Change an existing one: Super+T opens another terminal.
+    // Write the keys exactly as they are in /etc/niri/niri-accessible.kdl
+    // (Mod+T there), so that yours replaces it.
+    Mod+T { spawn "gnome-terminal"; }
+
+    // A shortcut that runs a shell command
+    Super+Alt+N { spawn-sh "notify-send \"$(date +%H:%M)\""; }
+}
+
+// Start something else with the session
+spawn-at-startup "thunderbird"
+
+// A different keyboard layout, or two (switch with Super+Space)
+input {
+    keyboard {
+        xkb {
+            layout "es,us"
+            options "grp:win_space_toggle"
+        }
+    }
+}
+```
+
+Good to know:
+
+- **No rebuild needed.** Niri reloads its configuration as soon as you save
+  the file. If there is a mistake, Niri says so (Orca reads it) and keeps the
+  previous configuration.
+- **To see what you can override**, read `/etc/niri/niri-accessible.kdl`:
+  every shortcut and setting is there, commented.
+- **The reviewable shortcut list** (Super+Shift+/) shows the shortcuts of
+  this project, not the ones you add.
+- **Includes need Niri 25.11 or later.**
+- Once you have your own `config.kdl`, the `keyboardLayout` option still
+  applies, because `/etc/niri/config.kdl` sets it; a layout in your file
+  replaces it.
 
 <!-- shortcuts:start -->
 ## Keyboard shortcuts
@@ -271,6 +316,10 @@ below the other.
   `command 2>&1 | wl-copy`), then paste with Ctrl+V. For a single line, Orca
   can copy what is under flat review: assign a key to "Copy the contents under
   flat review to the clipboard" in Orca's preferences.
+- **Missed a notification?** Orca keeps a history, but its commands come
+  without keys. In Orca's preferences (Orca+Space), Key Bindings, assign keys
+  to "Present the last notification message" and "Present list of all
+  notification messages". In the list, Up and Down move, Escape leaves.
 - **Electron applications** (Discord, Bitwarden...): if Orca does not read
   them, start them with `--force-renderer-accessibility`.
 - **Console speech and Bluetooth:** console speech plays straight to the sound

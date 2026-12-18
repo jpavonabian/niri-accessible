@@ -193,14 +193,59 @@ Los módulos también se pueden usar por separado:
 
 El módulo instala la configuración en `/etc/niri/`, que Niri usa cuando no
 tienes un `~/.config/niri/config.kdl` propio. Para cambiar algo, crea ese
-archivo empezando por:
+archivo. Su primera línea trae toda la configuración accesible, distribución
+de teclado incluida:
 
 ```kdl
-include "/etc/niri/niri-accessible.kdl"
+include "/etc/niri/config.kdl"
 ```
 
-y añade después solo lo que quieras cambiar: los ajustes y atajos que van
-detrás sustituyen a los incluidos. Hace falta Niri 25.11 o posterior.
+Después de esa línea, escribe solo lo que quieras cambiar: los ajustes y
+atajos que van detrás sustituyen a los incluidos. Un ejemplo completo:
+
+```kdl
+include "/etc/niri/config.kdl"
+
+binds {
+    // Un atajo nuevo: Super+B abre Firefox
+    Mod+B { spawn "firefox"; }
+
+    // Cambiar uno existente: Super+T abre otra terminal.
+    // Escribe las teclas exactamente como están en
+    // /etc/niri/niri-accessible.kdl (allí, Mod+T) para que el tuyo lo sustituya.
+    Mod+T { spawn "gnome-terminal"; }
+
+    // Un atajo que ejecuta una orden de la shell
+    Super+Alt+N { spawn-sh "notify-send \"$(date +%H:%M)\""; }
+}
+
+// Arrancar otro programa con la sesión
+spawn-at-startup "thunderbird"
+
+// Otra distribución de teclado, o dos (se cambia con Super+Espacio)
+input {
+    keyboard {
+        xkb {
+            layout "es,us"
+            options "grp:win_space_toggle"
+        }
+    }
+}
+```
+
+Conviene saber:
+
+- **No hace falta reconstruir.** Niri recarga su configuración en cuanto
+  guardas el archivo. Si hay un error, Niri lo dice (Orca lo lee) y sigue con
+  la configuración anterior.
+- **Para ver qué se puede cambiar**, lee `/etc/niri/niri-accessible.kdl`:
+  están todos los atajos y ajustes, comentados (en inglés).
+- **La lista de atajos que se revisa con flechas** (Super+Mayúsculas+7)
+  muestra los de este proyecto, no los que añadas tú.
+- **Los `include` necesitan Niri 25.11 o posterior.**
+- Con tu propio `config.kdl`, la opción `keyboardLayout` sigue valiendo,
+  porque la pone `/etc/niri/config.kdl`; si pones una distribución en tu
+  archivo, la sustituye.
 
 <!-- shortcuts:start -->
 ## Atajos de teclado
@@ -286,6 +331,11 @@ escritorios uno debajo de otro.
   Orca puede copiar lo que hay bajo la revisión plana: asigna un atajo a
   "Copia el contenido bajo la revisión plana al portapapeles" en las
   preferencias de Orca.
+- **¿Se te ha pasado una notificación?** Orca guarda un historial, pero sus
+  órdenes vienen sin atajo. En las preferencias de Orca (Orca+Espacio),
+  pestaña de atajos, asigna teclas a "Presentar el último mensaje de
+  notificación" y "Presentar la lista de todos los mensajes de
+  notificación". En la lista, Arriba y Abajo para moverte, Escape para salir.
 - **Aplicaciones Electron** (Discord, Bitwarden...): si Orca no las lee,
   lánzalas con `--force-renderer-accessibility`.
 - **Voz de la consola y Bluetooth:** la voz de la consola sale directamente

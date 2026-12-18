@@ -6,10 +6,11 @@
 // ~/.config/niri/config.kdl of your own. To customise it, create your own
 // config.kdl that starts with
 //
-//     include "/etc/niri/niri-accessible.kdl"
+//     include "/etc/niri/config.kdl"
 //
-// and add only what you want to change after that line: later settings and
-// binds override the included ones.
+// (which brings this file and the keyboard layout) and add only what you
+// want to change after that line: later settings and binds override the
+// included ones. See "Customising Niri" in the README for examples.
 //
 // Based on Niri's default configuration (GPL-3.0-or-later).
 
