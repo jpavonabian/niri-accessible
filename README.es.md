@@ -137,6 +137,9 @@ sudo nixos-rebuild switch --flake .#mi-equipo
 ```
 
 `nix flake update` a secas actualiza todas las entradas, nixpkgs incluido.
+Nix guarda una hora cuál es la última versión en GitHub; si una
+actualización no trae un cambio publicado hace unos minutos, añade
+`--option tarball-ttl 0`.
 
 ### Sin flakes
 

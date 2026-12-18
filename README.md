@@ -122,7 +122,9 @@ nix flake update niri-accessible
 sudo nixos-rebuild switch --flake .#my-machine
 ```
 
-`nix flake update` alone updates every input, nixpkgs included.
+`nix flake update` alone updates every input, nixpkgs included. Nix caches
+for an hour which version is the latest on GitHub; if an update does not
+bring a change published minutes ago, add `--option tarball-ttl 0`.
 
 ### Without flakes
 
