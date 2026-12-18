@@ -1,0 +1,402 @@
+# Spanish translations for i38-network.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the i38-network
+# project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: i38-network VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-05 17:20+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: es\n"
+"Language-Team: es <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Cable unplugged"
+msgstr "Cable desconectado"
+
+msgid ""
+"Cannot contact NetworkManager. Check that the NetworkManager service is "
+"running."
+msgstr ""
+"No se puede contactar con NetworkManager. Comprueba que el servicio está "
+"en marcha."
+
+msgid "Cannot register the Wi-Fi password dialog. Connecting is disabled."
+msgstr ""
+"No se puede registrar el diálogo de contraseña del wifi. La conexión está"
+" desactivada."
+
+msgid "Checking network permissions…"
+msgstr "Comprobando los permisos de red…"
+
+msgid "Cl_ose"
+msgstr "Ce_rrar"
+
+#, python-brace-format
+msgid "Connect automatically: {}"
+msgstr "Conectar automáticamente: {}"
+
+msgid "Connected"
+msgstr "Conectada"
+
+#, python-brace-format
+msgid "Connected to {}."
+msgstr "Conectada a {}."
+
+#, python-brace-format
+msgid "Connected: {}"
+msgstr "Conectada: {}"
+
+msgid "Connecting"
+msgstr "Conectando"
+
+#, python-brace-format
+msgid "Connecting to {}…"
+msgstr "Conectando a {}…"
+
+msgid "Connection"
+msgstr "Conexión"
+
+msgid ""
+"Connection could not be started. Check permissions, availability, and the"
+" Wi-Fi password."
+msgstr ""
+"No se pudo iniciar la conexión. Comprueba los permisos, la disponibilidad"
+" de la red y la contraseña del wifi."
+
+msgid "Connection details"
+msgstr "Detalles de la conexión"
+
+#, python-brace-format
+msgid ""
+"Connection failed or was cancelled ({}). Check the password and network "
+"availability."
+msgstr ""
+"La conexión ha fallado o se ha cancelado ({}). Comprueba la contraseña y "
+"la disponibilidad de la red."
+
+msgid ""
+"Connection is taking longer than expected. NetworkManager may still be "
+"trying; review its current state."
+msgstr ""
+"La conexión está tardando más de lo normal. NetworkManager puede seguir "
+"intentándolo; revisa su estado."
+
+msgid "Connection management is authorized."
+msgstr "Gestión de conexiones autorizada."
+
+msgid "Connection management is unavailable."
+msgstr "La gestión de conexiones no está disponible."
+
+msgid ""
+"Could not change Wi-Fi state. Check permissions and the hardware wireless"
+" switch."
+msgstr ""
+"No se pudo cambiar el estado del wifi. Comprueba los permisos y el "
+"interruptor de hardware."
+
+msgid "Could not disconnect. Check your network permissions."
+msgstr "No se pudo desconectar. Comprueba tus permisos de red."
+
+msgid ""
+"Creating profiles for this security type is not supported. Existing "
+"profiles can be activated."
+msgstr ""
+"No se pueden crear perfiles para este tipo de seguridad. Los perfiles "
+"existentes sí se pueden activar."
+
+msgid "De_tails"
+msgstr "De_talles"
+
+msgid "Disconnected"
+msgstr "Desconectada"
+
+msgid ""
+"Disconnected. NetworkManager may automatically activate another saved "
+"connection."
+msgstr ""
+"Desconectada. NetworkManager puede activar automáticamente otra conexión "
+"guardada."
+
+msgid "Disconnecting"
+msgstr "Desconectando"
+
+msgid "Enhanced open"
+msgstr "Abierta mejorada"
+
+msgid "Enter a password of 1–63 UTF-8 bytes."
+msgstr "Escribe una contraseña de entre 1 y 63 bytes en UTF-8."
+
+#, python-brace-format
+msgid "Enter the Wi-Fi password for {}."
+msgstr "Escribe la contraseña del wifi {}."
+
+msgid "Enterprise"
+msgstr "Empresarial"
+
+msgid "Ethernet"
+msgstr "Cable"
+
+msgid "Find connection by name prefix"
+msgstr "Buscar conexión por el principio del nombre"
+
+msgid "Hardware blocked"
+msgstr "Bloqueada por hardware"
+
+msgid "Internet connectivity confirmed"
+msgstr "Conexión a Internet confirmada"
+
+msgid "Internet connectivity not checked"
+msgstr "Conexión a Internet sin comprobar"
+
+msgid "Internet connectivity unknown"
+msgstr "Conexión a Internet desconocida"
+
+msgid "Limited connectivity"
+msgstr "Conectividad limitada"
+
+msgid "Loading NetworkManager…"
+msgstr "Cargando NetworkManager…"
+
+msgid "Loading connections…"
+msgstr "Cargando conexiones…"
+
+msgid "Network"
+msgstr "Red"
+
+msgid "Network connections"
+msgstr "Conexiones de red"
+
+msgid "Network operation"
+msgstr "Operación de red"
+
+msgid "Network sign-in may be required"
+msgstr "Puede que haga falta iniciar sesión en la red"
+
+#, python-brace-format
+msgid "NetworkManager has not reported whether you can {}."
+msgstr "NetworkManager no ha indicado si puedes {}."
+
+msgid "NetworkManager is not running."
+msgstr "NetworkManager no está en marcha."
+
+msgid "NetworkManager is unavailable."
+msgstr "NetworkManager no está disponible."
+
+msgid "NetworkManager restarted. Review the connection state before trying again."
+msgstr ""
+"NetworkManager se ha reiniciado. Revisa el estado de las conexiones antes"
+" de volver a intentarlo."
+
+msgid "NetworkManager saves the password with this connection for system users."
+msgstr ""
+"NetworkManager guarda la contraseña con esta conexión para los usuarios "
+"del sistema."
+
+msgid ""
+"NetworkManager's Python bindings are unavailable. Install "
+"NetworkManager/libnm 1.30 or newer and its GObject introspection data."
+msgstr ""
+"No están disponibles los enlaces de Python de NetworkManager. Instala "
+"NetworkManager/libnm 1.30 o posterior y sus datos de introspección de "
+"GObject."
+
+msgid "No"
+msgstr "No"
+
+msgid "No Internet connectivity"
+msgstr "Sin conexión a Internet"
+
+msgid "No active wired or Wi-Fi connection"
+msgstr "Ninguna conexión por cable o wifi activa"
+
+msgid "No enabled Wi-Fi adapter is available."
+msgstr "No hay ningún adaptador wifi activado."
+
+msgid "Open"
+msgstr "Abierta"
+
+#, python-brace-format
+msgid "Profile UUID: {}"
+msgstr "UUID del perfil: {}"
+
+msgid "Refreshing Wi-Fi networks…"
+msgstr "Buscando redes wifi…"
+
+msgid ""
+"Saving this password is not authorized. It will only be used for this "
+"attempt."
+msgstr ""
+"No tienes permiso para guardar esta contraseña. Solo se usará en este "
+"intento."
+
+msgid "Select a connection, then choose Connect or Disconnect."
+msgstr "Elige una conexión y después Conectar o Desconectar."
+
+#, python-brace-format
+msgid "System policy does not allow you to {} with this account."
+msgstr "La política del sistema no te permite {} con esta cuenta."
+
+msgid "The Wi-Fi password dialog is not ready. Try again shortly."
+msgstr ""
+"El diálogo de contraseña del wifi aún no está listo. Inténtalo de nuevo "
+"en un momento."
+
+msgid "The Wi-Fi password has an invalid length or format."
+msgstr "La contraseña del wifi tiene una longitud o un formato no válidos."
+
+msgid "The network panel requires libnm 1.30 or newer."
+msgstr "El panel de red necesita libnm 1.30 o posterior."
+
+msgid "The password could not be saved. Check your connection permissions."
+msgstr ""
+"No se pudo guardar la contraseña. Comprueba tus permisos sobre la "
+"conexión."
+
+msgid "This Wi-Fi security type is not supported."
+msgstr "Este tipo de seguridad wifi no es compatible."
+
+msgid "This action will ask for the administrator password."
+msgstr "Para esta acción se pedirá la contraseña de administrador."
+
+msgid "Unavailable"
+msgstr "No disponible"
+
+msgid "Unmanaged"
+msgstr "No gestionada"
+
+msgid "Use 8–63 characters or 64 hexadecimal digits."
+msgstr "Usa entre 8 y 63 caracteres, o 64 dígitos hexadecimales."
+
+msgid ""
+"Use Up and Down to select a connection, then Tab to Connect, Disconnect, "
+"or Details. Selection does not change the network."
+msgstr ""
+"Usa arriba y abajo para elegir una conexión y después Tab para llegar a "
+"Conectar, Desconectar o Detalles. Seleccionar una conexión no cambia la "
+"red."
+
+msgid "WEP (unsupported)"
+msgstr "WEP (no compatible)"
+
+msgid "WPA Personal"
+msgstr "WPA personal"
+
+msgid "WPA3 Personal"
+msgstr "WPA3 personal"
+
+msgid "Waiting for NetworkManager permissions."
+msgstr "Esperando los permisos de NetworkManager."
+
+msgid "Wi-Fi"
+msgstr "Wifi"
+
+msgid "Wi-Fi disabled"
+msgstr "Wifi desactivado"
+
+msgid "Wi-Fi disabled."
+msgstr "Wifi desactivado."
+
+msgid "Wi-Fi enabled."
+msgstr "Wifi activado."
+
+msgid "Wi-Fi password"
+msgstr "Contraseña del wifi"
+
+msgid "Wi-Fi scan could not be requested. Try again shortly."
+msgstr ""
+"No se pudo solicitar la búsqueda de redes. Inténtalo de nuevo en un "
+"momento."
+
+msgid "Wi-Fi scan requested. The list will update as results arrive."
+msgstr ""
+"Búsqueda de redes solicitada. La lista se irá actualizando con los "
+"resultados."
+
+msgid "Yes"
+msgstr "Sí"
+
+msgid "_Cancel"
+msgstr "_Cancelar"
+
+msgid "_Close"
+msgstr "_Cerrar"
+
+msgid "_Connect"
+msgstr "C_onectar"
+
+msgid "_Disconnect"
+msgstr "_Desconectar"
+
+msgid "_Enable Wi-Fi"
+msgstr "_Activar wifi"
+
+msgid "_Find connection:"
+msgstr "_Buscar conexión:"
+
+msgid "_Password:"
+msgstr "Con_traseña:"
+
+msgid "_Refresh"
+msgstr "Act_ualizar"
+
+msgid "_Remember password"
+msgstr "_Recordar contraseña"
+
+msgid "_Show password"
+msgstr "_Mostrar contraseña"
+
+msgid "_Status:"
+msgstr "_Estado:"
+
+msgid "control the network"
+msgstr "controlar la red"
+
+msgid "enable or disable Wi-Fi"
+msgstr "activar o desactivar el wifi"
+
+msgid "modify system connections"
+msgstr "modificar las conexiones del sistema"
+
+msgid "modify your own connections"
+msgstr "modificar tus propias conexiones"
+
+msgid "saved"
+msgstr "guardada"
+
+msgid "scan for Wi-Fi networks"
+msgstr "buscar redes wifi"
+
+#, python-brace-format
+msgid "signal {}"
+msgstr "señal {}"
+
+msgid "unknown reason"
+msgstr "motivo desconocido"
+
+#, python-brace-format
+msgid "{} DNS: {}"
+msgstr "DNS {}: {}"
+
+#, python-brace-format
+msgid "{} address: {}/{}"
+msgstr "Dirección {}: {}/{}"
+
+#, python-brace-format
+msgid "{} connection listed."
+msgid_plural "{} connections listed."
+msgstr[0] "{} conexión en la lista."
+msgstr[1] "{} conexiones en la lista."
+
+#, python-brace-format
+msgid "{} gateway: {}"
+msgstr "Puerta de enlace {}: {}"
+

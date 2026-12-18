@@ -1,0 +1,231 @@
+# niri-accessible
+
+*[Leer en español](README.es.md)*
+
+An accessible [Niri](https://github.com/niri-wm/niri) desktop for NixOS,
+built around the Orca screen reader, plus optional speech on the text console.
+
+Niri is only a window manager: it handles windows, the keyboard and the
+screens, and leaves everything else (terminal, launcher, notifications,
+screen lock, file manager...) to you. This flake is that "everything else",
+with each piece chosen and tested for screen reader use.
+
+> **Status: beta.** Tested in a virtual machine. A clean install on real
+> hardware is the next test. Reports are welcome.
+
+## What you get
+
+- **Orca**, started with the session, with its preferences saved (dconf).
+- **A speech-dispatcher that does not go silent.** Out of the box, Orca goes
+  quiet after PipeWire restarts (for example, a `nixos-rebuild` that updates
+  PipeWire) or after a session change. Here speech-dispatcher uses its
+  PipeWire output and restarts together with PipeWire. If Orca ever goes
+  silent anyway, Super+Alt+V brings it back.
+- **Notifications Orca reads** (xfce4-notifyd, as in I38).
+- **An accessible screen lock**: physlock switches to a text console and asks
+  for your password there, where the console screen reader reads it. It also
+  locks on suspend. (swaylock gives no feedback at all, and if it crashes you
+  are locked out.)
+- **A polkit agent**: the administrator password dialog, read by Orca.
+- **A network panel** (Super+Alt+R), adapted from I38's.
+- **A power menu** (Super+Alt+A): power off, reboot, suspend, log out.
+- **Spoken battery**: Super+Alt+B tells the charge; you are told when the
+  charger is plugged in or out and when the charge drops below 20, 10 and 5 %.
+- **A startup sound**, so you know Niri is ready before Orca speaks.
+- **A reviewable shortcut list** (Super+Shift+/): a text box you move through
+  with the arrow keys. Niri's own overlay is read as a single block.
+- **Programs that work with Orca**: mate-terminal, Caja (file manager,
+  Super+E), Pluma (text editor), xfce4-appfinder (launcher, Super+D).
+- **Translated**: messages in English and Spanish (gettext).
+
+And, as a separate module, **speech on the text console** (speakup with
+espeakup) that shares the sound card with PipeWire, so neither silences the
+other.
+
+## Quick start
+
+Add the flake to your system's `flake.nix`:
+
+```nix
+{
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    niri-accessible = {
+      url = "github:jpavonabian/niri-accessible";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+  };
+
+  outputs = { nixpkgs, niri-accessible, ... }: {
+    nixosConfigurations.my-machine = nixpkgs.lib.nixosSystem {
+      modules = [
+        ./configuration.nix
+        niri-accessible.nixosModules.default
+        {
+          niri-accessible.desktop = {
+            enable = true;
+            keyboardLayout = "us";
+          };
+          niri-accessible.consoleSpeech.enable = true;
+        }
+      ];
+    };
+  };
+}
+```
+
+Rebuild, log in on the text console and start Niri with:
+
+```bash
+niri-session
+```
+
+The startup sound plays, then Orca speaks. Niri only exposes accessibility
+when it runs as a full session, so start it with `niri-session` (or a display
+manager), not with `niri`.
+
+In a virtual machine, enable 3D acceleration: Niri needs it.
+
+## Options
+
+### `niri-accessible.desktop`
+
+| Option | Default | What it does |
+|---|---|---|
+| `enable` | `false` | The accessible Niri desktop |
+| `keyboardLayout` | `"us"` | XKB keyboard layout |
+| `speechLanguage` | `"en"` | Default speech-dispatcher language, for programs that do not choose one (Orca chooses its own) |
+| `lockOnSuspend` | `true` | Lock with physlock on suspend and hibernate |
+| `lockMessage` | `"Screen locked. Type your password."` | Text shown, and read, when locking |
+| `textEditorDefault` | `true` | Pluma opens text, Markdown and configuration files |
+
+### `niri-accessible.consoleSpeech`
+
+| Option | Default | What it does |
+|---|---|---|
+| `enable` | `false` | Speech on the text console |
+| `voice` | `"en"` | espeak-ng voice |
+| `volume` | `9` | speakup volume, 0 to 9 |
+| `sharePipewire` | `true` | Share the sound card between espeakup and PipeWire |
+| `unmuteOnBoot` | `true` | Unmute sound cards at boot (80 %) |
+
+The modules can also be used one at a time:
+`niri-accessible.nixosModules.desktop` and
+`niri-accessible.nixosModules.console-speech`.
+
+## Customising Niri
+
+The module installs the configuration in `/etc/niri/`, which Niri uses when
+you have no `~/.config/niri/config.kdl`. To change something, create that
+file starting with:
+
+```kdl
+include "/etc/niri/niri-accessible.kdl"
+```
+
+and add only what you want to change after it: later settings and shortcuts
+override the included ones. Includes need Niri 25.11 or later.
+
+<!-- shortcuts:start -->
+## Keyboard shortcuts
+
+Super is the Windows key. Super+Shift+/ opens this list in a text box you
+can review with the arrow keys.
+
+### Programs
+
+| Shortcut | What it does |
+|---|---|
+| Super+T | Terminal (mate-terminal) |
+| Super+E | File manager (Caja) |
+| Super+D | Application launcher (xfce4-appfinder) |
+| Super+Q | Close the window |
+| Alt+Tab | Switch windows (Niri says the title) |
+
+### niri-accessible (Super+Alt)
+
+| Shortcut | What it does |
+|---|---|
+| Super+Alt+S | Start or stop Orca |
+| Super+Alt+V | Give Orca its voice back if it goes silent (restart-speech) |
+| Super+Alt+R | Network panel (network-panel) |
+| Super+Alt+B | Say the battery status (battery-status) |
+| Super+Alt+A | Power menu: power off, reboot, suspend, log out (power-menu) |
+| Super+Alt+L | Lock the screen (physlock; the password is asked on a text console) |
+
+### Session
+
+| Shortcut | What it does |
+|---|---|
+| Super+Shift+E or Ctrl+Alt+Delete | Log out of Niri (asks for confirmation) |
+| Super+Shift+P | Turn the screen off (without locking) |
+| Super+Escape | Turn Niri's shortcuts off or on (for programs that need those keys, such as a remote desktop) |
+
+### Windows and workspaces
+
+Niri places windows in columns side by side, and has several workspaces one
+below the other.
+
+| Shortcut | What it does |
+|---|---|
+| Super+Left / Right | Next column to the left or right |
+| Super+Up / Down | Window above or below in the same column |
+| Super+Home / End | First or last column |
+| Super+1 … 9 | Workspace 1 … 9 (Niri says the number) |
+| Super+Ctrl+1 … 9 | Move the window to workspace 1 … 9 |
+| Super+Page Down / Page Up | Next or previous workspace |
+| Super+F | Maximise the column |
+| Super+Shift+F | Full screen |
+| Super+V | Floating or tiled window |
+| Super+O | Overview (Niri says when it opens) |
+
+### Special keys
+
+| Shortcut | What it does |
+|---|---|
+| Volume and mute keys | PipeWire volume (console speech is not affected) |
+| Media keys | Play, pause, previous, next |
+| Brightness keys | Screen brightness |
+| Print / Ctrl+Print / Alt+Print | Screenshot (choose, whole screen, window) |
+
+### In the file manager (Caja)
+
+| Shortcut | What it does |
+|---|---|
+| Ctrl+L | Type a path (also smb://server or sftp://server) |
+| F2 | Rename |
+| Delete / Shift+Delete | Move to the trash / delete for good |
+| Alt+Up | Parent folder |
+| Ctrl+H | Show or hide hidden files |
+| F6 | Move between the folder pane and the file list |
+<!-- shortcuts:end -->
+
+## Good to know
+
+- **If Orca goes silent:** Super+Alt+V, or `restart-speech` in a terminal
+  (it also works over SSH). `restart-speech --all` restarts PipeWire too,
+  for when nothing sounds at all.
+- **Copying a command's output:** `command | wl-copy` (with errors:
+  `command 2>&1 | wl-copy`), then paste with Ctrl+V. For a single line, Orca
+  can copy what is under flat review: assign a key to "Copy the contents under
+  flat review to the clipboard" in Orca's preferences.
+- **Electron applications** (Discord, Bitwarden...): if Orca does not read
+  them, start them with `--force-renderer-accessibility`.
+- **Console speech and Bluetooth:** console speech plays straight to the sound
+  card, so it does not reach Bluetooth headphones. Orca does.
+- **No screen curtain:** Niri cannot blank the screen while you keep working,
+  so in public the screen shows what you do. Super+Shift+P turns it off.
+- **Orca's preferences are yours:** this flake does not set them. Change them
+  in Orca (Orca+Space).
+
+## Credits
+
+- [I38](https://git.stormux.org/storm/I38), by Storm Dragon: the network
+  panel is adapted from its `network.py`, and the power menu and the
+  notification approach follow its lead.
+- Niri's default configuration, on which `niri/niri-accessible.kdl` is based.
+- The AccessKit and Niri developers, for screen reader support in Niri.
+
+## License
+
+GPL-3.0-or-later. See [LICENSE](LICENSE).

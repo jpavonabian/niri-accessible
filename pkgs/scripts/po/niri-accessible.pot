@@ -1,0 +1,168 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the niri-accessible package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: niri-accessible\n"
+"Report-Msgid-Bugs-To: https://github.com/jpavonabian/niri-accessible/issues\n"
+"POT-Creation-Date: 2026-12-18 12:46+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/battery-monitor.sh:7
+msgid "No battery: nothing to watch."
+msgstr ""
+
+#: src/battery-monitor.sh:21
+#, sh-format
+msgid "Charger disconnected. Battery at $charge %"
+msgstr ""
+
+#: src/battery-monitor.sh:23
+#, sh-format
+msgid "Charger connected. Battery at $charge %"
+msgstr ""
+
+#: src/battery-monitor.sh:35
+#, sh-format
+msgid "Battery low: $charge %"
+msgstr ""
+
+#: src/battery-status.sh:7
+msgid "No battery"
+msgstr ""
+
+#: src/battery-status.sh:11
+msgid "charging"
+msgstr ""
+
+#: src/battery-status.sh:12
+msgid "discharging"
+msgstr ""
+
+#: src/battery-status.sh:13
+msgid "full"
+msgstr ""
+
+#: src/battery-status.sh:14
+msgid "plugged in, not charging"
+msgstr ""
+
+#: src/battery-status.sh:15
+msgid "unknown state"
+msgstr ""
+
+#. TRANSLATORS: $charge is a number (percentage) and $state one of the
+#. battery states above.
+#: src/battery-status.sh:19
+#, sh-format
+msgid "Battery at $charge %, $state"
+msgstr ""
+
+#: src/keyboard-shortcuts.sh:9
+msgid "Keyboard shortcuts"
+msgstr ""
+
+#: src/keyboard-shortcuts.sh:10
+msgid "Close"
+msgstr ""
+
+#: src/power-menu.sh:4
+msgid "Power"
+msgstr ""
+
+#: src/power-menu.sh:4
+msgid "What do you want to do?"
+msgstr ""
+
+#: src/power-menu.sh:5
+msgid "Option"
+msgstr ""
+
+#: src/power-menu.sh:6
+msgid "Power off"
+msgstr ""
+
+#: src/power-menu.sh:7
+msgid "Reboot"
+msgstr ""
+
+#: src/power-menu.sh:8
+msgid "Suspend"
+msgstr ""
+
+#: src/power-menu.sh:9
+msgid "Log out"
+msgstr ""
+
+#: src/power-menu.sh:11
+msgid "OK"
+msgstr ""
+
+#: src/power-menu.sh:11
+msgid "Cancel"
+msgstr ""
+
+#: src/power-menu.sh:16
+msgid "Confirm"
+msgstr ""
+
+#: src/power-menu.sh:17
+msgid "Yes"
+msgstr ""
+
+#: src/power-menu.sh:17
+msgid "No"
+msgstr ""
+
+#: src/power-menu.sh:22
+msgid "Are you sure you want to power off?"
+msgstr ""
+
+#: src/power-menu.sh:24
+msgid "Are you sure you want to reboot?"
+msgstr ""
+
+#: src/power-menu.sh:28
+msgid "Are you sure you want to log out?"
+msgstr ""
+
+#: src/restart-speech.sh:7
+msgid "Usage: restart-speech [--all]"
+msgstr ""
+
+#: src/restart-speech.sh:8
+msgid "Restarts speech-dispatcher and Orca. --all restarts PipeWire too."
+msgstr ""
+
+#: src/restart-speech.sh:19
+msgid "Closing Orca…"
+msgstr ""
+
+#: src/restart-speech.sh:23
+msgid "Restarting PipeWire and speech-dispatcher…"
+msgstr ""
+
+#: src/restart-speech.sh:26
+msgid "Restarting speech-dispatcher…"
+msgstr ""
+
+#: src/restart-speech.sh:33
+msgid "Starting Orca…"
+msgstr ""
+
+#: src/restart-speech.sh:46
+msgid "There is no Niri session running: Orca was not started."
+msgstr ""
+
+#: src/restart-speech.sh:50
+msgid "Done."
+msgstr ""
