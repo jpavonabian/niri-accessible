@@ -12,8 +12,9 @@ bloqueo de pantalla, gestor de archivos...) en tus manos. Este flake es ese
 "todo lo demás", con cada pieza elegida y probada para usarla con lector de
 pantalla.
 
-> **Estado: beta.** Probado en una máquina virtual. La siguiente prueba es una
-> instalación limpia en un equipo real. Se agradecen los avisos de fallos.
+> **Estado: beta.** Construido y probado en una máquina virtual con NixOS. La
+> siguiente prueba es una instalación limpia en un equipo real. Se agradecen
+> los avisos de fallos.
 
 ## Qué incluye
 
@@ -48,6 +49,26 @@ pantalla.
 Y, como módulo aparte, **voz en la consola de texto** (speakup con espeakup),
 que comparte la tarjeta de sonido con PipeWire para que ninguno deje mudo al
 otro.
+
+## Requisitos
+
+- **NixOS con nixos-unstable** (o una versión cuyo Niri sea 25.11 o
+  posterior: la configuración usa `include`, que los Niri anteriores no
+  entienden).
+- **Flakes activados**, para la instalación con flakes de más abajo. Nix los
+  trae desactivados. Añade esto a tu configuración y reconstruye una vez:
+
+  ```nix
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  ```
+
+  O, solo para un comando:
+
+  ```bash
+  sudo NIX_CONFIG="experimental-features = nix-command flakes" nixos-rebuild switch --flake .
+  ```
+
+  Si no usas flakes, mira [Sin flakes](#sin-flakes).
 
 ## Primeros pasos
 
@@ -86,7 +107,15 @@ Añade el flake al `flake.nix` de tu sistema:
 }
 ```
 
-Reconstruye, entra en la consola de texto y arranca Niri con:
+Reconstruye, desde la carpeta donde está tu `flake.nix`:
+
+```bash
+sudo nixos-rebuild switch --flake .#mi-equipo
+```
+
+(`.#mi-equipo` es el nombre en `nixosConfigurations`; si coincide con el
+nombre de la máquina, basta con `.`.) Después entra en la consola de texto y
+arranca Niri con:
 
 ```bash
 niri-session
@@ -97,6 +126,41 @@ cuando se ejecuta como sesión completa, así que arráncalo con `niri-session`
 (o con un gestor de inicio de sesión), no con `niri`.
 
 En una máquina virtual, activa la aceleración 3D: Niri la necesita.
+
+### Actualizar
+
+```bash
+nix flake update niri-accessible
+sudo nixos-rebuild switch --flake .#mi-equipo
+```
+
+`nix flake update` a secas actualiza todas las entradas, nixpkgs incluido.
+
+### Sin flakes
+
+Los módulos no dependen del flake: solo usan tu `pkgs`. En
+`/etc/nixos/configuration.nix`:
+
+```nix
+{ ... }:
+let
+  niri-accessible = builtins.fetchTarball
+    "https://github.com/jpavonabian/niri-accessible/archive/main.tar.gz";
+in
+{
+  imports = [
+    "${niri-accessible}/modules/desktop.nix"
+    "${niri-accessible}/modules/console-speech.nix"
+  ];
+
+  niri-accessible.desktop.enable = true;
+  niri-accessible.consoleSpeech.enable = true;
+}
+```
+
+y reconstruye con `sudo nixos-rebuild switch`. Así siempre coge la última
+versión; Nix guarda la descarga una hora, y
+`sudo nixos-rebuild switch --option tarball-ttl 0` la vuelve a descargar.
 
 ## Opciones
 
