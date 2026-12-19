@@ -177,7 +177,8 @@ version; Nix caches the download for an hour, and
 | `enable` | `false` | Speech on the text console |
 | `voice` | `"en"` | espeak-ng voice |
 | `volume` | `9` | speakup volume, 0 to 9 |
-| `sharePipewire` | `true` | Share the sound card between espeakup and PipeWire |
+| `sharePipewire` | `true` | Share the sound card between espeakup and PipeWire (through an ALSA dmix in `/etc/asound.conf`) |
+| `soundCard` | `0` | ALSA card number to share (see `/proc/asound/cards`) |
 | `unmuteOnBoot` | `true` | Unmute sound cards at boot (80 %) |
 | `bootSound` | `true` | A sound when the system has finished booting and the login prompt is ready |
 | `bootSoundFile` | the freedesktop "complete" sound | WAV file for `bootSound` |

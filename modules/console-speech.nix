@@ -50,6 +50,15 @@ in
       '';
     };
 
+    soundCard = lib.mkOption {
+      type = lib.types.int;
+      default = 0;
+      description = ''
+        ALSA card number shared through dmix (see /proc/asound/cards). Only
+        used when sharePipewire is on.
+      '';
+    };
+
     bootSound = lib.mkOption {
       type = lib.types.bool;
       default = true;
@@ -155,6 +164,37 @@ in
         pulse.enable = true;
       };
       security.rtkit.enable = true;
+
+      # ALSA's "default" as a software mixer (dmix), so PipeWire and espeakup
+      # can play at the same time. Some cards already define "default" that
+      # way (HDA on most desktops and VMs), but others do not: on SOF cards
+      # (most recent Intel laptops) "default" goes straight to the hardware,
+      # and whoever opens it first keeps it while the other gets "Device or
+      # resource busy" and goes silent. ipc_perm 0666 lets espeakup (root)
+      # and PipeWire (the user) share the same mixer.
+      environment.etc."asound.conf".text = ''
+        pcm.!default {
+          type plug
+          slave.pcm "niri_accessible_dmix"
+        }
+        pcm.niri_accessible_dmix {
+          type dmix
+          ipc_key 5678293
+          ipc_key_add_uid false
+          ipc_perm 0666
+          slave {
+            pcm "hw:${toString cfg.soundCard},0"
+            rate 48000
+            channels 2
+            period_size 1024
+            buffer_size 8192
+          }
+        }
+        ctl.!default {
+          type hw
+          card ${toString cfg.soundCard}
+        }
+      '';
 
       # A PipeWire output on ALSA's "default" (dmix), shared with espeakup
       services.pipewire.extraConfig.pipewire."90-niri-accessible-shared-output" = {

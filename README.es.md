@@ -192,7 +192,8 @@ versión; Nix guarda la descarga una hora, y
 | `enable` | `false` | Voz en la consola de texto |
 | `voice` | `"en"` | Voz de espeak-ng |
 | `volume` | `9` | Volumen de speakup, de 0 a 9 |
-| `sharePipewire` | `true` | Compartir la tarjeta de sonido entre espeakup y PipeWire |
+| `sharePipewire` | `true` | Compartir la tarjeta de sonido entre espeakup y PipeWire (con un dmix de ALSA en `/etc/asound.conf`) |
+| `soundCard` | `0` | Número de la tarjeta ALSA que se comparte (ver `/proc/asound/cards`) |
 | `unmuteOnBoot` | `true` | Activar el sonido de las tarjetas al arrancar (80 %) |
 | `bootSound` | `true` | Un sonido cuando el sistema termina de arrancar y está listo para iniciar sesión |
 | `bootSoundFile` | el sonido "complete" de freedesktop | Archivo WAV para `bootSound` |
