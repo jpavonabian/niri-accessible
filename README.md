@@ -307,7 +307,7 @@ below the other.
 | Volume and mute keys | Desktop volume, and say it (console speech is not affected) |
 | Media keys | Play, pause, previous, next |
 | Brightness keys | Screen brightness |
-| Print / Ctrl+Print / Alt+Print | Screenshot (choose, whole screen, window) |
+| Print / Alt+Print | Screenshot of the whole screen / of the window, saved to `~/Pictures/Screenshots` and copied to the clipboard |
 
 ### In the file manager (Caja)
 

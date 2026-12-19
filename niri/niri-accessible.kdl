@@ -647,8 +647,11 @@ binds {
     // Mod+Space       { switch-layout "next"; }
     // Mod+Shift+Space { switch-layout "prev"; }
 
-    Print { screenshot; }
-    Ctrl+Print { screenshot-screen; }
+    // Screenshots are taken straight away, with no selection screen: Niri's
+    // interactive screenshot UI is invisible to screen readers and blocks
+    // every shortcut until Escape. Saved to screenshot-path and copied to the
+    // clipboard.
+    Print { screenshot-screen; }
     Alt+Print { screenshot-window; }
 
     // Applications such as remote-desktop clients and software KVM switches may

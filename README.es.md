@@ -322,7 +322,7 @@ escritorios uno debajo de otro.
 | Teclas de volumen y silencio | Volumen del escritorio, y decirlo (no afecta a la voz de la consola) |
 | Teclas de reproducción | Reproducir, pausar, anterior, siguiente |
 | Teclas de brillo | Brillo de la pantalla |
-| Impr Pant / Ctrl+Impr Pant / Alt+Impr Pant | Captura (a elegir, pantalla entera, ventana) |
+| Impr Pant / Alt+Impr Pant | Captura de la pantalla entera / de la ventana, guardada en `~/Pictures/Screenshots` y copiada al portapapeles |
 
 ### En el gestor de archivos (Caja)
 
