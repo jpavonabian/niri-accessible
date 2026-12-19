@@ -364,6 +364,13 @@ escritorios uno debajo de otro.
   notificación". En la lista, Arriba y Abajo para moverte, Escape para salir.
 - **Aplicaciones Electron** (Discord, Bitwarden...): si Orca no las lee,
   lánzalas con `--force-renderer-accessibility`.
+- **Emparejar cascos Bluetooth (Super+Alt+W):** en blueman, abre el menú
+  del dispositivo (tecla de menú o Mayús+F10) y elige **Configurar…**:
+  empareja, lo marca como de confianza y lo conecta de una vez. **Emparejar**
+  a secas no lo marca como de confianza, así que ni se conecta ni se
+  reconecta solo; se arregla desde el mismo menú con **De confianza** y
+  **Conectar**. Algunos cascos solo se dejan ver en modo emparejamiento
+  (normalmente, manteniendo pulsado su botón de Bluetooth).
 - **Voz de la consola y Bluetooth:** la voz de la consola sale directamente
   por la tarjeta de sonido, así que no llega a los cascos Bluetooth. Orca sí.
 - **No hay cortina de pantalla:** Niri no puede apagar la imagen mientras

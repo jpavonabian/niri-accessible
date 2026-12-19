@@ -347,6 +347,12 @@ below the other.
   notification messages". In the list, Up and Down move, Escape leaves.
 - **Electron applications** (Discord, Bitwarden...): if Orca does not read
   them, start them with `--force-renderer-accessibility`.
+- **Pairing Bluetooth headphones (Super+Alt+W):** in blueman, open the
+  device's menu (Menu key or Shift+F10) and choose **Setup…**: it pairs,
+  trusts and connects in one go. **Pair** alone does not trust the device,
+  so it neither connects nor reconnects by itself; fix that from the same
+  menu with **Trust** and **Connect**. Some headphones only become visible
+  in pairing mode (usually holding their Bluetooth button).
 - **Console speech and Bluetooth:** console speech plays straight to the sound
   card, so it does not reach Bluetooth headphones. Orca does.
 - **No screen curtain:** Niri cannot blank the screen while you keep working,
