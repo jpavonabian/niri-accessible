@@ -167,6 +167,7 @@ version; Nix caches the download for an hour, and
 | `speechLanguage` | `"en"` | Default speech-dispatcher language, for programs that do not choose one (Orca chooses its own) |
 | `lockOnSuspend` | `true` | Lock with physlock on suspend and hibernate |
 | `lockMessage` | `"Screen locked. Type your password."` | Text shown, and read, when locking |
+| `disableTouchpad` | `false` | Turn the touchpad off in Niri (see "Good to know") |
 | `textEditorDefault` | `true` | Pluma opens text, Markdown and configuration files |
 
 ### `niri-accessible.consoleSpeech`
@@ -350,6 +351,13 @@ below the other.
   card, so it does not reach Bluetooth headphones. Orca does.
 - **No screen curtain:** Niri cannot blank the screen while you keep working,
   so in public the screen shows what you do. Super+Shift+P turns it off.
+- **Turning the touchpad off:** if you do not use it, consider
+  `niri-accessible.desktop.disableTouchpad = true;`. Resting a palm or wrist
+  on it while typing can move the pointer or click by tapping without you
+  noticing, and some libinput versions crash on it: the whole session goes
+  down (Niri, Orca, everything) in the middle of typing. If that happened,
+  `coredumpctl info niri` shows `tp_tap_handle_state` in libinput. The
+  trackpoint, its buttons and external mice keep working.
 - **Orca's preferences are yours:** this flake does not set them. Change them
   in Orca (Orca+Space).
 

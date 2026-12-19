@@ -182,6 +182,7 @@ versión; Nix guarda la descarga una hora, y
 | `speechLanguage` | `"en"` | Idioma por defecto de speech-dispatcher, para los programas que no eligen uno (Orca elige el suyo) |
 | `lockOnSuspend` | `true` | Bloquear con physlock al suspender e hibernar |
 | `lockMessage` | `"Screen locked. Type your password."` | Texto que se muestra, y se lee, al bloquear |
+| `disableTouchpad` | `false` | Desactivar el touchpad en Niri (ver "Conviene saber") |
 | `textEditorDefault` | `true` | Pluma abre los archivos de texto, Markdown y configuración |
 
 ### `niri-accessible.consoleSpeech`
@@ -368,6 +369,13 @@ escritorios uno debajo de otro.
 - **No hay cortina de pantalla:** Niri no puede apagar la imagen mientras
   sigues trabajando, así que en sitios públicos la pantalla enseña lo que
   haces. Super+Mayúsculas+P la apaga.
+- **Desactivar el touchpad:** si no lo usas, plantéate
+  `niri-accessible.desktop.disableTouchpad = true;`. Apoyar la palma o la
+  muñeca mientras escribes puede mover el puntero o hacer clic con un toque
+  sin que te enteres, y algunas versiones de libinput fallan con ello: se cae
+  la sesión entera (Niri, Orca, todo) en mitad de lo que escribes. Si te ha
+  pasado, `coredumpctl info niri` muestra `tp_tap_handle_state` en libinput.
+  El trackpoint, sus botones y los ratones externos siguen funcionando.
 - **Las preferencias de Orca son tuyas:** este flake no las toca. Cámbialas en
   Orca (Orca+Espacio).
 

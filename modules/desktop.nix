@@ -51,6 +51,17 @@ in
       description = "Message physlock shows (and the console screen reader reads) when locking.";
     };
 
+    disableTouchpad = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+      description = ''
+        Turn the touchpad off in Niri. Useful for screen reader users who do
+        not use it: resting a palm on it while typing can move the pointer,
+        click by tapping or, with some libinput versions, crash the whole
+        session. The trackpoint, its buttons and external mice keep working.
+      '';
+    };
+
     textEditorDefault = lib.mkOption {
       type = lib.types.bool;
       default = true;
@@ -78,7 +89,7 @@ in
               xkb {
                   layout "${cfg.keyboardLayout}"
               }
-          }
+          }${lib.optionalString cfg.disableTouchpad "\n    touchpad {\n        off\n    }"}
       }
     '';
 
