@@ -171,6 +171,10 @@ in
       lockOn.hibernate = cfg.lockOnSuspend;
     };
 
+    # Bluetooth manager (Super+Alt+W), only where Bluetooth is enabled.
+    # blueman-manager is what I38 uses too.
+    services.blueman.enable = lib.mkIf config.hardware.bluetooth.enable (lib.mkDefault true);
+
     # The network panel talks to NetworkManager
     networking.networkmanager.enable = lib.mkDefault true;
 

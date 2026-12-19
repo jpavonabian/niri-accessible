@@ -28,6 +28,8 @@ with each piece chosen and tested for screen reader use.
   are locked out.)
 - **A polkit agent**: the administrator password dialog, read by Orca.
 - **A network panel** (Super+Alt+R), adapted from I38's.
+- **A Bluetooth manager** (Super+Alt+W): blueman, as in I38, installed only
+  when `hardware.bluetooth.enable` is set.
 - **A power menu** (Super+Alt+A): power off, reboot, suspend, log out.
 - **Spoken battery**: Super+Alt+B tells the charge; you are told when the
   charger is plugged in or out and when the charge drops below 20, 10 and 5 %.
@@ -260,6 +262,7 @@ can review with the arrow keys.
 | Super+Alt+S | Start or stop Orca |
 | Super+Alt+V | Give Orca its voice back if it goes silent (restart-speech) |
 | Super+Alt+R | Network panel (network-panel) |
+| Super+Alt+W | Bluetooth devices (blueman-manager, where Bluetooth is enabled) |
 | Super+Alt+B | Say the battery status (battery-status) |
 | Super+Alt+A | Power menu: power off, reboot, suspend, log out (power-menu) |
 | Super+Alt+L | Lock the screen (physlock; the password is asked on a text console) |

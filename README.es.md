@@ -31,6 +31,8 @@ pantalla.
   cuelga te deja fuera.)
 - **Un agente de polkit**: el diálogo de contraseña de administrador, que Orca
   lee.
+- **Un gestor de Bluetooth** (Super+Alt+W): blueman, como en I38. Solo se
+  instala si `hardware.bluetooth.enable` está activado.
 - **Un panel de red** (Super+Alt+R), adaptado del de I38.
 - **Un menú de apagado** (Super+Alt+A): apagar, reiniciar, suspender, cerrar
   sesión.
@@ -275,6 +277,7 @@ abre esta lista en un cuadro que se recorre con las flechas.
 | Super+Alt+S | Arrancar o parar Orca |
 | Super+Alt+V | Devolver la voz a Orca si se queda mudo (restart-speech) |
 | Super+Alt+R | Panel de red (network-panel) |
+| Super+Alt+W | Dispositivos Bluetooth (blueman-manager, si el equipo tiene Bluetooth activado) |
 | Super+Alt+B | Decir el estado de la batería (battery-status) |
 | Super+Alt+A | Menú de apagado: apagar, reiniciar, suspender, cerrar sesión (power-menu) |
 | Super+Alt+L | Bloquear la pantalla (physlock; la contraseña se pide en una consola de texto) |
