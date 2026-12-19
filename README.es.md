@@ -42,6 +42,8 @@ pantalla.
   abajo / M en teclados sin ellas, cambian el volumen y dicen cómo queda.
 - **Un sonido al arrancar**, para saber que Niri está listo antes de que hable
   Orca.
+- **Un sonido al terminar de arrancar el equipo** (módulo de voz en consola),
+  distinto del anterior, cuando el sistema ya espera a que inicies sesión.
 - **Una lista de atajos que se puede revisar** (Super+Mayúsculas+/, que en
   teclado español es Super+Mayúsculas+7): un cuadro de texto que se recorre
   con las flechas. La de Niri se lee de un tirón.
@@ -191,6 +193,8 @@ versión; Nix guarda la descarga una hora, y
 | `volume` | `9` | Volumen de speakup, de 0 a 9 |
 | `sharePipewire` | `true` | Compartir la tarjeta de sonido entre espeakup y PipeWire |
 | `unmuteOnBoot` | `true` | Activar el sonido de las tarjetas al arrancar (80 %) |
+| `bootSound` | `true` | Un sonido cuando el sistema termina de arrancar y está listo para iniciar sesión |
+| `bootSoundFile` | el sonido "complete" de freedesktop | Archivo WAV para `bootSound` |
 
 Los módulos también se pueden usar por separado:
 `niri-accessible.nixosModules.desktop` y
@@ -332,6 +336,17 @@ escritorios uno debajo de otro.
 <!-- shortcuts:end -->
 
 ## Conviene saber
+
+- **Los dos sonidos:** uno cuando el sistema termina de arrancar (ya puedes
+  iniciar sesión) y otro cuando Niri termina de arrancar. Para quitar el del
+  arranque del sistema:
+
+  ```nix
+  niri-accessible.consoleSpeech.bootSound = false;
+  ```
+
+  Para usar otro sonido, indica un archivo WAV:
+  `niri-accessible.consoleSpeech.bootSoundFile = ./mi-sonido.wav;`
 
 - **Si Orca se queda mudo:** Super+Alt+V, o `restart-speech` en una terminal
   (también funciona por SSH). `restart-speech --all` reinicia también

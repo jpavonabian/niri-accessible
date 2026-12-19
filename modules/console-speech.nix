@@ -16,6 +16,12 @@
 
 let
   cfg = config.niri-accessible.consoleSpeech;
+
+  # The boot sound as WAV, which aplay plays straight to ALSA (it runs before
+  # anyone logs in, so there is no PipeWire to play through)
+  defaultBootSound = pkgs.runCommand "niri-accessible-boot-sound.wav" { } ''
+    ${pkgs.sox}/bin/sox ${pkgs.sound-theme-freedesktop}/share/sounds/freedesktop/stereo/complete.oga $out
+  '';
 in
 {
   options.niri-accessible.consoleSpeech = {
@@ -42,6 +48,23 @@ in
         ALSA's dmix. Without it, PipeWire takes the card and the console goes
         silent once the desktop sound starts.
       '';
+    };
+
+    bootSound = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = ''
+        Play a sound when the system has finished booting and is waiting for
+        you to log in on the console. It is a different sound from the one
+        Niri plays when the desktop is ready.
+      '';
+    };
+
+    bootSoundFile = lib.mkOption {
+      type = lib.types.path;
+      default = defaultBootSound;
+      defaultText = lib.literalMD "the freedesktop *complete* sound, converted to WAV";
+      description = "WAV file played at boot when `bootSound` is enabled.";
     };
 
     unmuteOnBoot = lib.mkOption {
@@ -85,6 +108,27 @@ in
         };
       };
     }
+
+    (lib.mkIf cfg.bootSound {
+      # When the login prompt is ready. Ordered after the login prompt and
+      # the sound setup, but not after multi-user.target (that would be a
+      # cycle, since multi-user.target waits for what it wants).
+      systemd.services.niri-accessible-boot-sound = {
+        description = "Sound when the system has finished booting";
+        wantedBy = [ "multi-user.target" ];
+        after = [
+          "sound.target"
+          "systemd-user-sessions.service"
+          "getty@tty1.service"
+          "espeakup.service"
+          "niri-accessible-alsa-restore.service"
+        ] ++ lib.optional cfg.unmuteOnBoot "niri-accessible-unmute.service";
+        serviceConfig = {
+          Type = "oneshot";
+          ExecStart = "-${pkgs.alsa-utils}/bin/aplay -q -D default ${cfg.bootSoundFile}";
+        };
+      };
+    })
 
     (lib.mkIf cfg.unmuteOnBoot {
       systemd.services.niri-accessible-unmute = {

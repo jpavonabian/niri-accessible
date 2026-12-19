@@ -36,6 +36,8 @@ with each piece chosen and tested for screen reader use.
 - **Spoken volume**: the volume keys, or Super+Alt+Up / Down / M on
   keyboards without them, change the volume and say the result.
 - **A startup sound**, so you know Niri is ready before Orca speaks.
+- **A boot sound** (console speech module), a different one, when the system
+  has finished booting and is waiting for you to log in.
 - **A reviewable shortcut list** (Super+Shift+/): a text box you move through
   with the arrow keys. Niri's own overlay is read as a single block.
 - **Programs that work with Orca**: mate-terminal, Caja (file manager,
@@ -176,6 +178,8 @@ version; Nix caches the download for an hour, and
 | `volume` | `9` | speakup volume, 0 to 9 |
 | `sharePipewire` | `true` | Share the sound card between espeakup and PipeWire |
 | `unmuteOnBoot` | `true` | Unmute sound cards at boot (80 %) |
+| `bootSound` | `true` | A sound when the system has finished booting and the login prompt is ready |
+| `bootSoundFile` | the freedesktop "complete" sound | WAV file for `bootSound` |
 
 The modules can also be used one at a time:
 `niri-accessible.nixosModules.desktop` and
@@ -317,6 +321,17 @@ below the other.
 <!-- shortcuts:end -->
 
 ## Good to know
+
+- **The two sounds:** one when the system has finished booting (the login
+  prompt is ready) and another when Niri has finished starting. To turn off
+  the boot sound:
+
+  ```nix
+  niri-accessible.consoleSpeech.bootSound = false;
+  ```
+
+  To use another sound instead, give a WAV file:
+  `niri-accessible.consoleSpeech.bootSoundFile = ./my-sound.wav;`
 
 - **If Orca goes silent:** Super+Alt+V, or `restart-speech` in a terminal
   (it also works over SSH). `restart-speech --all` restarts PipeWire too,
