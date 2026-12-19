@@ -398,8 +398,8 @@ binds {
     // For example, this is a standard bind to toggle the screen reader (orca).
     Super+Alt+S allow-when-locked=true hotkey-overlay-title=null { spawn-sh "pkill orca || exec orca"; }
     Super+Alt+R hotkey-overlay-title="Network" { spawn "network-panel"; }
-    // Bluetooth devices (installed only when hardware.bluetooth.enable is set)
-    Super+Alt+W hotkey-overlay-title="Bluetooth: blueman" { spawn "blueman-manager"; }
+    // Bluetooth devices: blueman, or a spoken message where there is no Bluetooth
+    Super+Alt+W hotkey-overlay-title="Bluetooth" { spawn "bluetooth-manager"; }
     // Restarts speech-dispatcher and Orca, if Orca goes silent.
     Super+Alt+V hotkey-overlay-title="Restart Speech" { spawn "restart-speech"; }
     Super+Alt+A hotkey-overlay-title="Power Menu" { spawn "power-menu"; }

@@ -262,7 +262,7 @@ can review with the arrow keys.
 | Super+Alt+S | Start or stop Orca |
 | Super+Alt+V | Give Orca its voice back if it goes silent (restart-speech) |
 | Super+Alt+R | Network panel (network-panel) |
-| Super+Alt+W | Bluetooth devices (blueman-manager, where Bluetooth is enabled) |
+| Super+Alt+W | Bluetooth devices (blueman; says so if there is no Bluetooth) (bluetooth-manager) |
 | Super+Alt+B | Say the battery status (battery-status) |
 | Super+Alt+A | Power menu: power off, reboot, suspend, log out (power-menu) |
 | Super+Alt+L | Lock the screen (physlock; the password is asked on a text console) |

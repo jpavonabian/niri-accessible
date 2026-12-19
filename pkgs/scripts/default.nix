@@ -1,6 +1,6 @@
 # The small commands behind the shortcuts: restart-speech, power-menu,
-# battery-status, battery-monitor, startup-sound, keyboard-shortcuts and
-# volume-control.
+# battery-status, battery-monitor, startup-sound, keyboard-shortcuts,
+# volume-control and bluetooth-manager.
 #
 # Each one is src/common.sh followed by src/<name>.sh, with the programs it
 # needs on its PATH. Messages are translated with gettext (po/*.po). The
@@ -33,7 +33,7 @@ let
   ];
   scripts = [
     "restart-speech" "power-menu" "battery-status" "battery-monitor"
-    "startup-sound" "keyboard-shortcuts" "volume-control"
+    "startup-sound" "keyboard-shortcuts" "volume-control" "bluetooth-manager"
   ];
 in
 stdenvNoCC.mkDerivation {
