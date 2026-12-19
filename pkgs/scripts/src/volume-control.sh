@@ -1,10 +1,10 @@
 # volume-control: changes the desktop volume and says the result.
-#   volume-control up | down | mute
-# Bound to the volume keys and to Super+Alt+Up / Down / M, for keyboards
-# without volume keys.
+#   volume-control up | down | mute | mic-mute
+# Bound to the volume keys, the microphone mute key and Super+Alt+M (mute,
+# kept as a fallback for when something gets muted by accident).
 
 usage() {
-  gettext "Usage: volume-control up|down|mute"; echo
+  gettext "Usage: volume-control up|down|mute|mic-mute"; echo
 }
 
 sink=@DEFAULT_AUDIO_SINK@
@@ -12,6 +12,18 @@ case "${1:-}" in
   up) wpctl set-volume -l 1.0 "$sink" 5%+ ;;
   down) wpctl set-volume "$sink" 5%- ;;
   mute) wpctl set-mute "$sink" toggle ;;
+  mic-mute)
+    # The microphone: say whether it is muted now, so it never stays muted
+    # without you knowing
+    source=@DEFAULT_AUDIO_SOURCE@
+    wpctl set-mute "$source" toggle
+    if [[ "$(wpctl get-volume "$source")" == *MUTED* ]]; then
+      say "$(gettext "Microphone muted")"
+    else
+      say "$(gettext "Microphone on")"
+    fi
+    exit 0
+    ;;
   *) usage >&2; exit 2 ;;
 esac
 

@@ -33,8 +33,11 @@ with each piece chosen and tested for screen reader use.
 - **A power menu** (Super+Alt+A): power off, reboot, suspend, log out.
 - **Spoken battery**: Super+Alt+B tells the charge; you are told when the
   charger is plugged in or out and when the charge drops below 20, 10 and 5 %.
-- **Spoken volume**: the volume keys, or Super+Alt+Up / Down / M on
-  keyboards without them, change the volume and say the result.
+- **Spoken volume**: the volume keys change the volume and say the result;
+  the microphone mute key says whether the microphone is muted. Super+Alt+M
+  mutes or unmutes from any keyboard.
+- **Sound settings** (Super+Alt+P): pavucontrol, with the volume and mute of
+  every output, microphone and program.
 - **A startup sound**, so you know Niri is ready before Orca speaks.
 - **A boot sound** (console speech module), a different one, when the system
   has finished booting and is waiting for you to log in.
@@ -272,8 +275,8 @@ can review with the arrow keys.
 | Super+Alt+B | Say the battery status (battery-status) |
 | Super+Alt+A | Power menu: power off, reboot, suspend, log out (power-menu) |
 | Super+Alt+L | Lock the screen (physlock; the password is asked on a text console) |
-| Super+Alt+Up / Down | Volume up or down, and say it (volume-control) |
-| Super+Alt+M | Mute or unmute, and say it |
+| Super+Alt+M | Mute or unmute, and say it (volume-control) |
+| Super+Alt+P | Sound settings: outputs, microphones and programs (pavucontrol) |
 
 ### Session
 
@@ -306,6 +309,7 @@ below the other.
 | Shortcut | What it does |
 |---|---|
 | Volume and mute keys | Desktop volume, and say it (console speech is not affected) |
+| Microphone mute key | Mute or unmute the microphone, and say it |
 | Media keys | Play, pause, previous, next |
 | Brightness keys | Screen brightness |
 | Print / Alt+Print | Screenshot of the whole screen / of the window, saved to `~/Pictures/Screenshots` and copied to the clipboard |

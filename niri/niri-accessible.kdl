@@ -414,10 +414,11 @@ binds {
     XF86AudioLowerVolume allow-when-locked=true { spawn "volume-control" "down"; }
     XF86AudioMute        allow-when-locked=true { spawn "volume-control" "mute"; }
     // The same, for keyboards without volume keys.
-    Super+Alt+Up   allow-when-locked=true hotkey-overlay-title="Volume Up" { spawn "volume-control" "up"; }
-    Super+Alt+Down allow-when-locked=true hotkey-overlay-title="Volume Down" { spawn "volume-control" "down"; }
+    // Fallback for when something gets muted by accident
     Super+Alt+M    allow-when-locked=true hotkey-overlay-title="Mute" { spawn "volume-control" "mute"; }
-    XF86AudioMicMute     allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
+    XF86AudioMicMute     allow-when-locked=true { spawn "volume-control" "mic-mute"; }
+    // Sound settings: volume and mute of every output, microphone and program
+    Super+Alt+P hotkey-overlay-title="Sound Settings" { spawn "pavucontrol"; }
 
     // Example media keys mapping using playerctl.
     // This will work with any MPRIS-enabled media player.

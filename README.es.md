@@ -38,8 +38,11 @@ pantalla.
   sesión.
 - **Batería hablada**: Super+Alt+B dice la carga, y avisa al enchufar o
   desenchufar el cargador y al bajar del 20, 10 y 5 %.
-- **Volumen hablado**: las teclas de volumen, o Super+Alt+Flecha arriba /
-  abajo / M en teclados sin ellas, cambian el volumen y dicen cómo queda.
+- **Volumen hablado**: las teclas de volumen cambian el volumen y dicen cómo
+  queda; la de silenciar el micrófono dice si queda silenciado. Super+Alt+M
+  silencia o quita el silencio desde cualquier teclado.
+- **Ajustes de sonido** (Super+Alt+P): pavucontrol, con el volumen y el
+  silencio de cada salida, micrófono y programa.
 - **Un sonido al arrancar**, para saber que Niri está listo antes de que hable
   Orca.
 - **Un sonido al terminar de arrancar el equipo** (módulo de voz en consola),
@@ -287,8 +290,8 @@ abre esta lista en un cuadro que se recorre con las flechas.
 | Super+Alt+B | Decir el estado de la batería (battery-status) |
 | Super+Alt+A | Menú de apagado: apagar, reiniciar, suspender, cerrar sesión (power-menu) |
 | Super+Alt+L | Bloquear la pantalla (physlock; la contraseña se pide en una consola de texto) |
-| Super+Alt+Flecha arriba / abajo | Subir o bajar el volumen, y decirlo (volume-control) |
-| Super+Alt+M | Silenciar o quitar el silencio, y decirlo |
+| Super+Alt+M | Silenciar o quitar el silencio, y decirlo (volume-control) |
+| Super+Alt+P | Ajustes de sonido: salidas, micrófonos y programas (pavucontrol) |
 
 ### Sesión
 
@@ -321,6 +324,7 @@ escritorios uno debajo de otro.
 | Atajo | Qué hace |
 |---|---|
 | Teclas de volumen y silencio | Volumen del escritorio, y decirlo (no afecta a la voz de la consola) |
+| Tecla de silenciar el micrófono | Silenciar o activar el micrófono, y decirlo |
 | Teclas de reproducción | Reproducir, pausar, anterior, siguiente |
 | Teclas de brillo | Brillo de la pantalla |
 | Impr Pant / Alt+Impr Pant | Captura de la pantalla entera / de la ventana, guardada en `~/Pictures/Screenshots` y copiada al portapapeles |

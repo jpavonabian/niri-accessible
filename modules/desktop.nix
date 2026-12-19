@@ -207,6 +207,7 @@ in
       caja                 # file manager (Super+E)
       pluma                # text editor
       yad                  # dialogs used by power-menu and keyboard-shortcuts
+      pavucontrol          # sound settings (Super+Alt+P)
       xwayland-satellite   # X11 applications under Niri
       libnotify            # notify-send
       playerctl            # media keys
