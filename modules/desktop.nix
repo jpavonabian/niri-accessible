@@ -141,7 +141,7 @@ in
       serviceConfig = {
         Type = "dbus";
         BusName = "org.freedesktop.Notifications";
-        ExecStart = "${pkgs.xfce.xfce4-notifyd}/lib/xfce4/notifyd/xfce4-notifyd";
+        ExecStart = "${pkgs.xfce4-notifyd}/lib/xfce4/notifyd/xfce4-notifyd";
         Restart = "on-failure";
       };
     };
