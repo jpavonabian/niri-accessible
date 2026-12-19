@@ -47,8 +47,8 @@ pantalla.
   Orca.
 - **Un sonido al terminar de arrancar el equipo** (módulo de voz en consola),
   distinto del anterior, cuando el sistema ya espera a que inicies sesión.
-- **Una lista de atajos que se puede revisar** (Super+Mayúsculas+/, que en
-  teclado español es Super+Mayúsculas+7): un cuadro de texto que se recorre
+- **Una lista de atajos que se puede revisar** (Super+Alt+H): un cuadro de
+  texto que se recorre
   con las flechas. La de Niri se lee de un tirón.
 - **Programas que funcionan con Orca**: mate-terminal, Caja (gestor de
   archivos, Super+E), Pluma (editor de textos), xfce4-appfinder (lanzador,
@@ -256,7 +256,7 @@ Conviene saber:
   la configuración anterior.
 - **Para ver qué se puede cambiar**, lee `/etc/niri/niri-accessible.kdl`:
   están todos los atajos y ajustes, comentados (en inglés).
-- **La lista de atajos que se revisa con flechas** (Super+Mayúsculas+7)
+- **La lista de atajos que se revisa con flechas** (Super+Alt+H)
   muestra los de este proyecto, no los que añadas tú.
 - **Los `include` necesitan Niri 25.11 o posterior.**
 - Con tu propio `config.kdl`, la opción `keyboardLayout` sigue valiendo,
@@ -266,8 +266,10 @@ Conviene saber:
 <!-- shortcuts:start -->
 ## Atajos de teclado
 
-Super es la tecla de Windows. Super+Mayúsculas+7 (la tecla de la barra /)
-abre esta lista en un cuadro que se recorre con las flechas.
+Super es la tecla de Windows. Super+Alt+H abre esta lista en un cuadro que se
+recorre con las flechas. (Super+Mayúsculas+/ también, pero solo en teclados
+con la barra en una tecla propia, como el inglés; en el español, que es
+Mayúsculas+7, Niri no lo reconoce.)
 
 ### Programas
 
@@ -283,6 +285,7 @@ abre esta lista en un cuadro que se recorre con las flechas.
 
 | Atajo | Qué hace |
 |---|---|
+| Super+Alt+H | Esta lista de atajos (keyboard-shortcuts) |
 | Super+Alt+S | Arrancar o parar Orca |
 | Super+Alt+V | Devolver la voz a Orca si se queda mudo (restart-speech) |
 | Super+Alt+R | Panel de red (network-panel) |

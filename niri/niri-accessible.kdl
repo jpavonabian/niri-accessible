@@ -379,10 +379,13 @@ binds {
     // Most actions that you can bind here can also be invoked programmatically with
     // `niri msg action do-something`.
 
-    // Mod-Shift-/, which is usually the same as Mod-?, shows the list of
-    // keyboard shortcuts in a text box you can review with the arrow keys.
+    // Super+Alt+H (help) shows the list of keyboard shortcuts in a text box
+    // you can review with the arrow keys. Mod+Shift+/ does too on layouts
+    // where / is a key of its own (US); on others, such as Spanish, where /
+    // is Shift+7, Niri does not match it, hence Super+Alt+H.
     // Niri's own overlay is still there: niri msg action show-hotkey-overlay
-    Mod+Shift+Slash { spawn "keyboard-shortcuts"; }
+    Super+Alt+H hotkey-overlay-title="Keyboard Shortcuts" { spawn "keyboard-shortcuts"; }
+    Mod+Shift+Slash hotkey-overlay-title=null { spawn "keyboard-shortcuts"; }
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     Mod+T hotkey-overlay-title="Open a Terminal: mate-terminal" { spawn "mate-terminal"; }

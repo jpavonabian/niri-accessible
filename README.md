@@ -41,7 +41,7 @@ with each piece chosen and tested for screen reader use.
 - **A startup sound**, so you know Niri is ready before Orca speaks.
 - **A boot sound** (console speech module), a different one, when the system
   has finished booting and is waiting for you to log in.
-- **A reviewable shortcut list** (Super+Shift+/): a text box you move through
+- **A reviewable shortcut list** (Super+Alt+H): a text box you move through
   with the arrow keys. Niri's own overlay is read as a single block.
 - **Programs that work with Orca**: mate-terminal, Caja (file manager,
   Super+E), Pluma (text editor), xfce4-appfinder (launcher, Super+D).
@@ -241,7 +241,7 @@ Good to know:
   previous configuration.
 - **To see what you can override**, read `/etc/niri/niri-accessible.kdl`:
   every shortcut and setting is there, commented.
-- **The reviewable shortcut list** (Super+Shift+/) shows the shortcuts of
+- **The reviewable shortcut list** (Super+Alt+H) shows the shortcuts of
   this project, not the ones you add.
 - **Includes need Niri 25.11 or later.**
 - Once you have your own `config.kdl`, the `keyboardLayout` option still
@@ -251,8 +251,9 @@ Good to know:
 <!-- shortcuts:start -->
 ## Keyboard shortcuts
 
-Super is the Windows key. Super+Shift+/ opens this list in a text box you
-can review with the arrow keys.
+Super is the Windows key. Super+Alt+H opens this list in a text box you can
+review with the arrow keys (Super+Shift+/ too, on keyboards where / is a key
+of its own).
 
 ### Programs
 
@@ -268,6 +269,7 @@ can review with the arrow keys.
 
 | Shortcut | What it does |
 |---|---|
+| Super+Alt+H | This list of shortcuts (keyboard-shortcuts) |
 | Super+Alt+S | Start or stop Orca |
 | Super+Alt+V | Give Orca its voice back if it goes silent (restart-speech) |
 | Super+Alt+R | Network panel (network-panel) |
