@@ -279,7 +279,7 @@ Mayúsculas+7, Niri no lo reconoce.)
 | Super+E | Gestor de archivos (Caja) |
 | Super+D | Lanzador de aplicaciones (xfce4-appfinder) |
 | Super+Q | Cerrar la ventana |
-| Alt+Tab | Cambiar de ventana (Niri dice el título) |
+| Alt+Tab | Cambiar de ventana por uso reciente (Niri dice el título; Super+Flechas es más rápido) |
 
 ### niri-accessible (Super+Alt)
 
@@ -306,13 +306,23 @@ Mayúsculas+7, Niri no lo reconoce.)
 
 ### Ventanas y escritorios
 
-Niri pone las ventanas en columnas, una al lado de otra, y tiene varios
-escritorios uno debajo de otro.
+Niri pone cada ventana nueva en su propia columna, las columnas una al lado
+de otra, y tiene varios escritorios uno debajo de otro. En una columna caben
+varias ventanas **apiladas** una encima de otra: junta lo que va junto (dos
+terminales en una columna, el navegador en otra) y con Super+Flecha
+izquierda / derecha saltas entre grupos y con Super+Flecha arriba / abajo te
+mueves dentro de uno. Moverse así es instantáneo, más rápido que Alt+Tab con
+algunos programas (Firefox, Thunderbird).
 
 | Atajo | Qué hace |
 |---|---|
 | Super+Flecha izquierda / derecha | Columna de al lado |
 | Super+Flecha arriba / abajo | Ventana de arriba o de abajo en la misma columna |
+| Super+Coma | Apilar debajo de la actual la ventana de la columna de la derecha |
+| Super+Punto | Sacar de la columna la ventana de abajo a una columna propia |
+| Super+W | Ver la columna como pestañas (una ventana cada vez, la columna entera; Super+Flecha arriba / abajo cambian de pestaña) |
+| Super+Ctrl+Flecha izquierda / derecha | Mover la columna a la izquierda o a la derecha |
+| Super+Ctrl+Flecha arriba / abajo | Mover la ventana arriba o abajo dentro de su columna |
 | Super+Inicio / Fin | Primera o última columna |
 | Super+1 … 9 | Escritorio 1 … 9 (Niri dice el número) |
 | Super+Ctrl+1 … 9 | Llevar la ventana al escritorio 1 … 9 |
@@ -391,6 +401,11 @@ escritorios uno debajo de otro.
   la sesión entera (Niri, Orca, todo) en mitad de lo que escribes. Si te ha
   pasado, `coredumpctl info niri` muestra `tp_tap_handle_state` en libinput.
   El trackpoint, sus botones y los ratones externos siguen funcionando.
+- **Atajos de Niri con símbolos y teclados no ingleses:** Niri busca el
+  símbolo, no la tecla. Los que en tu teclado salen con Mayúsculas o AltGr
+  pueden no funcionar: en el español, Super+[ y Super+] (meter o sacar la
+  ventana de la columna de al lado) o Super+Mayúsculas+/. Para lo mismo están
+  Super+Coma, Super+Punto y Super+Alt+H.
 - **Las preferencias de Orca son tuyas:** este flake no las toca. Cámbialas en
   Orca (Orca+Espacio).
 

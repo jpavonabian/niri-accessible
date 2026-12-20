@@ -263,7 +263,7 @@ of its own).
 | Super+E | File manager (Caja) |
 | Super+D | Application launcher (xfce4-appfinder) |
 | Super+Q | Close the window |
-| Alt+Tab | Switch windows (Niri says the title) |
+| Alt+Tab | Switch windows by recent use (Niri says the title; Super+arrows are faster) |
 
 ### niri-accessible (Super+Alt)
 
@@ -290,13 +290,23 @@ of its own).
 
 ### Windows and workspaces
 
-Niri places windows in columns side by side, and has several workspaces one
-below the other.
+Niri places each new window in a column of its own, the columns side by
+side, and has several workspaces one below the other. A column can hold
+several windows **stacked** one above the other: put together what belongs
+together (two terminals in one column, the browser in another), then
+Super+Left / Right jumps between groups and Super+Up / Down moves inside
+one. Moving like this is instant, faster than Alt+Tab with some programs
+(Firefox, Thunderbird).
 
 | Shortcut | What it does |
 |---|---|
 | Super+Left / Right | Next column to the left or right |
 | Super+Up / Down | Window above or below in the same column |
+| Super+Comma | Stack the window of the column on the right under the current one |
+| Super+Period | Take the bottom window out of the column into a column of its own |
+| Super+W | Show the column as tabs (one window at a time, the whole column; Super+Up / Down change tab) |
+| Super+Ctrl+Left / Right | Move the column left or right |
+| Super+Ctrl+Up / Down | Move the window up or down in its column |
 | Super+Home / End | First or last column |
 | Super+1 … 9 | Workspace 1 … 9 (Niri says the number) |
 | Super+Ctrl+1 … 9 | Move the window to workspace 1 … 9 |
@@ -371,6 +381,11 @@ below the other.
   down (Niri, Orca, everything) in the middle of typing. If that happened,
   `coredumpctl info niri` shows `tp_tap_handle_state` in libinput. The
   trackpoint, its buttons and external mice keep working.
+- **Niri shortcuts with symbols on non-English keyboards:** Niri matches the
+  symbol, not the key. Those that need Shift or AltGr on your keyboard may
+  not work: on a Spanish one, Super+[ and Super+] (move the window into or
+  out of the column beside it) or Super+Shift+/. Super+Comma, Super+Period
+  and Super+Alt+H do the same.
 - **Orca's preferences are yours:** this flake does not set them. Change them
   in Orca (Orca+Space).
 
