@@ -419,6 +419,13 @@ algunos programas (Firefox, Thunderbird).
 - Los desarrolladores de AccessKit y de Niri, por el soporte de lectores de
   pantalla en Niri.
 
+## Cómo contribuir
+
+Las contribuciones son bienvenidas. Cada commit de una pull request tiene que
+ir firmado (`git commit -s`), certificando el
+[Developer Certificate of Origin](DCO): ver
+[CONTRIBUTING.es.md](CONTRIBUTING.es.md).
+
 ## Licencia
 
 GPL-3.0 o posterior. Ver [LICENSE](LICENSE).

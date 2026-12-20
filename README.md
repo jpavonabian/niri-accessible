@@ -397,6 +397,12 @@ one. Moving like this is instant, faster than Alt+Tab with some programs
 - Niri's default configuration, on which `niri/niri-accessible.kdl` is based.
 - The AccessKit and Niri developers, for screen reader support in Niri.
 
+## Contributing
+
+Contributions are welcome. Every commit of a pull request must be signed off
+(`git commit -s`), certifying the [Developer Certificate of Origin](DCO): see
+[CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## License
 
 GPL-3.0-or-later. See [LICENSE](LICENSE).
